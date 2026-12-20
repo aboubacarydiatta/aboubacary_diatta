@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Observation de la Terre & Géomatique</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c2430;
+      --muted: #5a6678;
+      --accent: #1d4ed8;
+      --border: #e2e6ed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    .viewer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      min-height: 460px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .media {
+      background: #eef1f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .media img {
+      max-width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .details {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .details h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .details p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: #eff4ff;
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .links a {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin-right: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .counter {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btns button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin-left: 6px;
+    }
+
+    .btns button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .thumbs {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .viewer { grid-template-columns: 1fr; }
+      .media { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Portfolio Géomatique</h1>
+      <p>Observation de la Terre & Analyse Spatiale · Université de Strasbourg</p>
+    </header>
+
+    <main class="viewer" aria-live="polite">
+      <div class="media">
+        <img id="proj-img" src="" alt="" />
+      </div>
+
+      <div class="details">
+        <div>
+          <div class="meta" id="proj-meta"></div>
+          <h2 id="proj-title"></h2>
+          <p id="proj-desc"></p>
+          <div class="tags" id="proj-tags"></div>
+          <div class="links" id="proj-links"></div>
+        </div>
+
+        <div class="controls">
+          <span class="counter" id="proj-counter"></span>
+          <div class="btns">
+            <button id="prev-btn" type="button" aria-label="Projet précédent">← Précédent</button>
+            <button id="next-btn" type="button" aria-label="Projet suivant">Suivant →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="thumbs" id="thumbs" aria-label="Accès direct aux projets"></nav>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        meta: "Géostatistique · 2026",
+        title: "Spatialisation des températures estivales (Aveyron, 2050)",
+        desc: "Comparaison entre régression linéaire (invalidée par les diagnostics de résidus : non-normalité, hétéroscédasticité, autocorrélation spatiale), IDW et krigeages. Le krigeage universel avec l'altitude obtient les meilleurs résultats en validation croisée (R² ≈ 95 %, RMSE ≈ 0,29 °C).",
+        tags: ["QGIS", "SAGA GIS", "GeoDa", "DRIAS / TRACC-2023"],
+        img: "images/CARTE_FINALE.jpg",
+        alt: "Carte finale d'autocorrélation spatiale / spatialisation en Aveyron",
+        github: "https://github.com/aboubacarydiatta/aboubacary_diatta",
+        pdf: ""
+      },
+      {
+        meta: "Télédétection & Territoire · 2026",
+        title: "Typologie de résilience territoriale",
+        desc: "Analyse cartographique de la résilience et de la sensibilité des territoires à partir d'indicateurs spatiaux croisés et d'une synthèse graphique.",
+        tags: ["SIG", "Cartographie", "Analyse spatiale"],
+        img: "images/Carte_typologie_de_résilience.jpg",
+        alt: "Carte de typologie de résilience",
+        github: "https://github.com/aboubacarydiatta/aboubacary_diatta",
+        pdf: ""
+      },
+      {
+        meta: "Risques naturels · 2026",
+        title: "Vulnérabilité des bâtiments, glissement de La Valette",
+        desc: "Diagnostic territorial réalisé à partir d'un indice synthétique de 1 à 5 (enjeu humain 50 %, usage du bâtiment 30 %, hauteur 20 %), classé en 5 niveaux de vulnérabilité. Repérage des bâtiments à moins de 100 m de la zone à risque et des axes routiers exposés.",
+        tags: ["QGIS", "IGN BD Topo", "Orthophoto"],
+        img: "images/Glissement2terrain_La_Valette.JPG",
+        alt: "Carte de vulnérabilité des bâtiments face au glissement de La Valette",
+        github: "https://github.com/aboubacarydiatta/aboubacary_diatta",
+        pdf: ""
+      },
+      {
+        meta: "Démographie historique · 2026",
+        title: "Densité de population en Haute-Savoie en 1860",
+        desc: "Représentation cartographique carroyée de la densité de population à partir de la grille INSEE (données 1860) et répartie en 5 classes, de 11 à 8 497 habitants. L'analyse permet de repérer les principales concentrations de peuplement sur le département.",
+        tags: ["QGIS", "INSEE 1860", "Grille 2020"],
+        img: "images/POP1860_HS.jpg",
+        alt: "Carte de densité de population en Haute-Savoie en 1860",
+        github: "https://github.com/aboubacarydiatta/aboubacary_diatta",
+        pdf: ""
+      }
+    ];
+
+    let index = 0;
+
+    const imgEl = document.getElementById("proj-img");
+    const metaEl = document.getElementById("proj-meta");
+    const titleEl = document.getElementById("proj-title");
+    const descEl = document.getElementById("proj-desc");
+    const tagsEl = document.getElementById("proj-tags");
+    const linksEl = document.getElementById("proj-links");
+    const counterEl = document.getElementById("proj-counter");
+    const thumbsEl = document.getElementById("thumbs");
+
+    function render() {
+      const p = projects[index];
+      imgEl.src = p.img;
+      imgEl.alt = p.alt;
+      metaEl.textContent = p.meta;
+      titleEl.textContent = p.title;
+      descEl.textContent = p.desc;
+
+      tagsEl.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+      let links = "";
+      if (p.github) links += `<a href="${p.github}" target="_blank" rel="noopener">Code / Méthode</a>`;
+      if (p.pdf) links += `<a href="${p.pdf}" target="_blank" rel="noopener">Rapport PDF</a>`;
+      linksEl.innerHTML = links;
+
+      counterEl.textContent = `${index + 1} / ${projects.length}`;
+
+      document.querySelectorAll(".thumb-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    projects.forEach((p, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn";
+      btn.textContent = p.title.split(",")[0].split("(")[0].trim();
+      btn.addEventListener("click", () => { index = i; render(); });
+      thumbsEl.appendChild(btn);
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      index = (index - 1 + projects.length) % projects.length;
+      render();
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      index = (index + 1) % projects.length;
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") document.getElementById("prev-btn").click();
+      if (e.key === "ArrowRight") document.getElementById("next-btn").click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
